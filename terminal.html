@@ -33,6 +33,7 @@
 <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://unpkg.com/gridstack@10.3.1/dist/gridstack-all.js"></script>
 <script src="terminal/bs.js"></script>
+<script src="terminal/shock.js"></script>
 <script src="terminal/wm.js"></script>
 <script src="terminal/markets.js"></script>
 <script src="terminal/options.js"></script>
@@ -46,6 +47,7 @@
 <script src="terminal/gas.js"></script>
 <script src="terminal/shfe.js"></script>
 <script src="terminal/grid.js"></script>
+<script src="terminal/shockmap.js"></script>
 <script src="terminal/methodology.js"></script>
 <script src="terminal/ask.js"></script>
 <script>
@@ -63,6 +65,7 @@ T.boot([
   { id: "options", name: "Options", items: [W("chain", 0, 0, 7, 20, "USO"), W("strat", 7, 0, 5, 20)] },
   { id: "vol", name: "Volatility", items: [W("volmon", 0, 0, 7, 9), W("chart", 7, 0, 5, 9, "^OVX"), W("chain", 0, 9, 12, 11, "GLD")] },
   { id: "balances", name: "Balances", items: [W("balance", 0, 0, 7, 11), W("products", 7, 0, 5, 11, "distillate"), W("gas", 0, 11, 7, 10, "l48"), W("curves", 7, 11, 5, 10, "NG")] },
+  { id: "shock", name: "Shock Map", items: [W("shockmap", 0, 0, 8, 20, "brent"), W("curves", 8, 0, 4, 20, "BZ")] },
   { id: "flows", name: "Trade Flows", items: [W("map", 0, 0, 7, 13, { commodity: "natural_gas" }), W("routes", 7, 0, 5, 13, "lng"), W("chokepoints", 0, 13, 12, 7)] },
   { id: "markets", name: "Markets", items: [W("quotes", 0, 0, 6, 12), W("chart", 6, 0, 6, 12, "GC=F"), W("movers", 0, 12, 4, 8), W("volmon", 4, 12, 8, 8)] },
   { id: "data", name: "Data", items: [W("grid", 0, 0, 12, 20, { table: "Production by country", filter: "" })] },

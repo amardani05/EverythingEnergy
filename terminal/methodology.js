@@ -15,6 +15,7 @@
       <tr><td class="l">Flows</td><td class="l">Routes, Chokepoints, US Metals</td><td class="l">route or trade partner</td></tr>
       <tr><td class="l">Balances</td><td class="l">Oil Balance, Products Balance, Gas Balance, Exchange Stocks</td><td class="l">week or month vs 5-year norm</td></tr>
       <tr><td class="l">Markets</td><td class="l">Quotes, Chart, Movers, Curves, Options, Vol monitor</td><td class="l">contract or ticker, daily close</td></tr>
+      <tr><td class="l">Scenarios</td><td class="l">Shock Map (see <a data-go="shock">Shock map</a>)</td><td class="l">% of consumption; world or US with freight</td></tr>
       <tr><td class="l">Equities</td><td class="l">Data grid: Equity signals</td><td class="l">taxonomy basket</td></tr></tbody></table>`],
     ["sources", "Data and freshness", `
       <p>Each data file carries a <code>generated_at</code> stamp and the footer shows the as-of date of what is loaded. A nightly job
@@ -78,6 +79,35 @@
       no continuous front month is rebuilt, so roll gaps never appear as price moves. Curves are archived daily so history accrues from the first run.</p>
       <ul><li><b>Spread</b> = near contract minus far contract. Positive is backwardation (prompt tightness), negative is contango.</li>
       <li><b>Cracks</b>: the 3-2-1 (3 barrels of WTI into 2 of RBOB gasoline and 1 of ULSD) and the single-product cracks, in $/bbl, shown only when all three settle on the same session.</li></ul>`],
+    ["shock", "Shock map", `
+      <p>Maps a shift in demand (x axis) and supply (y axis), each in % of consumption, to the price move it implies, and back. It is an <b>illustrative model</b>:
+      every parameter is a judgment call shown under Assumptions, and the output is a way to size a story, not a forecast.</p>
+      <ul><li><b>Net gap.</b> Only demand change minus supply change moves the front month, so the shading runs in 45 degree stripes. Price must rise until consumers
+      and producers close part of the gap; stocks absorb the rest. The flow response uses a combined elasticity that grows from its 1 month to its 12 month value as people adjust.
+      Published short-run crude elasticities range from about 0.05 to 0.35 each for demand and supply (Kilian and Murphy 2014; Baumeister and Hamilton 2019; Caldara, Cavallo and Iacoviello 2019); the defaults sit at the inelastic end because they reproduce past moves better.</li>
+      <li><b>Stocks.</b> Whatever the flow response leaves open drains or fills stocks for as long as the shock lasts. Price relative to stocks follows a storage curve
+      (Working 1949): it steepens as stocks near the minimum operating level and again as tanks fill, and is flattest in between. So the same gap moves price more when
+      stocks start low, and a long shock moves price more than a short one. Starting stocks come from the balances: OECD commercial crude (EIA STEO, monthly, lagged),
+      US working gas and US gasoline and diesel days of cover (EIA weekly), each against its 5 year normal. Metals have no global stock series and start at normal.</li>
+      <li><b>Storage cost.</b> The hover box flags any point where the implied contango is deeper than full carry (12 months of storage plus financing): past that point holding
+      barrels pays, stocks fill, and the tank-top end of the storage curve takes over. That is how storage cost enters; it caps contango rather than shifting the map.</li>
+      <li><b>Telling supply from demand.</b> A price move alone fits a whole line of shifts. The contract 12 months out sees only the part of each shift expected to last
+      (supply outages usually fade, demand shifts usually persist), so its move draws a second, steeper line; where the two cross is the implied shift. The split depends on
+      the persistence assumptions, and the market's move also carries risk premium, the dollar, rates and positioning, which the model reads as physical shifts.</li>
+      <li><b>Freight and trade ("Shock in: US only").</b> The shift sits in the US and the rest of the world is a second market joined by trade. The US price can sit anywhere
+      between export parity (world price less the cost to ship out) and import parity (world price plus freight and any duty to ship in). Inside that band trade does not
+      respond and the US price moves on its own; at an edge trade responds at an unchanged spread until capacity runs out. A US shortage is met in order by cutting
+      exports, then a price rise across the band to import parity, then more imports up to spare import capacity; a surplus runs the same steps the other way. Only the
+      traded volume reaches the world price, scaled by US consumption as a share of world consumption (for WTI, US crude runs over world oil demand). So a US outage moves the world price when trade can carry it,
+      and the US price alone when freight, duty or capacity stops it.
+      <ul><li>WTI: net trade is US gross crude exports over refinery runs (marginal barrels leave from the Gulf, and imports are mostly pipeline barrels that do not flex).
+      Headroom comes from Brent minus WTI for the same delivery month against the assumed cost to export: a spread wider than that cost means WTI sits below export parity, which reads as exports already running at capacity.</li>
+      <li>Henry Hub: net trade is LNG exports. Export parity is (TTF converted at an assumed $/€ rate, less shipping and regasification) divided by 1.15 for feedgas;
+      liquefaction fees are sunk, so they do not count. When TTF is far above that, US gas moves on its own until Henry Hub closes the gap.</li>
+      <li>Aluminum: the import cost is the Midwest premium over COMEX aluminum, which carries freight and the 50% Section 232 duty. Copper, gasoline and diesel use assumed freight.</li>
+      <li>The rest of the world uses the same elasticities; its stocks are OECD crude for WTI and normal for the others.</li></ul></li>
+      <li><b>Not modelled.</b> Production cost floors on the long-dated price, spare production capacity, policy stock releases, grade differences, and freight rates that move with the shock itself.</li></ul>
+      <p>Rough checks on the crude defaults: a 1.5% supply loss over 8 months gives about +16% (Libya 2011, about +20%); a 20% demand drop over 2 months gives about -67% (2020, Brent about -70%).</p>`],
     ["options", "Options", `
       <p>All pricing goes through Black-Scholes-Merton. Time is in years, rates and dividend yield are continuously compounded, volatility is annualised.
       Implied volatility is solved from the mid price, falling back to the last trade when there is no two-sided quote. Vega is per 1.00 of vol (divide by 100 for a vol point), theta per year.</p>
