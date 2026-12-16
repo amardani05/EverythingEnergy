@@ -15,6 +15,7 @@
       <tr><td class="l">Flows</td><td class="l">Routes, Chokepoints, US Metals</td><td class="l">route or trade partner</td></tr>
       <tr><td class="l">Balances</td><td class="l">Oil Balance, Products Balance, Gas Balance, Exchange Stocks</td><td class="l">week or month vs 5-year norm</td></tr>
       <tr><td class="l">Markets</td><td class="l">Quotes, Chart, Movers, Curves, Options, Vol monitor</td><td class="l">contract or ticker, daily close</td></tr>
+      <tr><td class="l">Returns</td><td class="l">Factor Decomposition, Factor Detail (see <a data-go="factors">Commodity factors</a>)</td><td class="l">%, in excess of T-bills</td></tr>
       <tr><td class="l">Scenarios</td><td class="l">Shock Map (see <a data-go="shock">Shock map</a>)</td><td class="l">% of consumption; world or US with freight</td></tr>
       <tr><td class="l">Equities</td><td class="l">Data grid: Equity signals</td><td class="l">taxonomy basket</td></tr></tbody></table>`],
     ["sources", "Data and freshness", `
@@ -79,6 +80,25 @@
       no continuous front month is rebuilt, so roll gaps never appear as price moves. Curves are archived daily so history accrues from the first run.</p>
       <ul><li><b>Spread</b> = near contract minus far contract. Positive is backwardation (prompt tightness), negative is contango.</li>
       <li><b>Cracks</b>: the 3-2-1 (3 barrels of WTI into 2 of RBOB gasoline and 1 of ULSD) and the single-product cracks, in $/bbl, shown only when all three settle on the same session.</li></ul>`],
+    ["factors", "Commodity factors", `
+      <p>Splits each commodity's return two ways. Both are exact, so the pieces always add up to the total: <b>return = price change + roll</b>, and
+      <b>return = dollar + equities + rates + other commodities + sector + specific</b>.</p>
+      <ul><li><b>Return.</b> Yahoo's front-month series jumps every time the contract rolls, so it is a price and not something an investor earned. Where a fund holds the
+      commodity (USO, BNO, UGA, UNG, CPER, GLD, SLV, PPLT, PALL) the return is its total return less the 3 month T-bill rate. Diesel, TTF and aluminum have no US-listed fund
+      that rolls them: there the front-month price stands in, roll jumps included, and no roll, Sharpe or drawdown is shown.</li>
+      <li><b>Roll</b> is return minus the front-month price change: earned in backwardation, paid in contango, after fund fees. It also picks up any difference between the
+      contracts the fund holds and the front month (USO spreads across months). Funds and futures close at different times, so the 1 week figure is not shown and the
+      1 month figure is good to about a point or two. For the metal funds, which hold bullion, it is mainly the financing cost.</li>
+      <li><b>Factors, in order.</b> First macro: the dollar index, world equities (ACWI) and the US 10 year yield, fitted together. Then other commodities: the average of the
+      other three sectors with macro removed. Then sector: the average of the other members of the same sector with both removed. A commodity is never in its own factors. For WTI,
+      "sector" therefore means "moved with Brent, gasoline and diesel": it says the move was oil-wide and not what caused it.</li>
+      <li><b>Betas</b> come from 156 completed weeks, with Newey-West errors. Each layer is tested against the layers before it. Anything with t under 2 is greyed: it still counts
+      in the sum, but it is not distinguishable from zero. "Last yr" is the same beta on 52 weeks; where it differs a lot, the link is not stable.</li>
+      <li><b>Specific</b> is everything left, including steady drift. Over 3 years its yearly average is "Unexpl./yr".</li>
+      <li><b>Adding up.</b> Daily log contributions are summed and scaled by one number per window so that they match the simple return. In very large moves this stretches each piece.</li></ul>
+      <p>It describes what a commodity moved with, using betas fitted on the same period. It is not causal and not a forecast. Check on 2026-12-15: with betas from the first two
+      years only, the factors explained 85% of WTI's variance in the third year (88% in sample), 82% of silver's (80%), 31% of copper's (39%) and 3% of US gas (4%).
+      US gas moves on its own weather and storage, which are not factors here. Three years is short: the standard error on a 3 year Sharpe ratio is about 0.6.</p>`],
     ["shock", "Shock map", `
       <p>Maps a shift in demand (x axis) and supply (y axis), each in % of consumption, to the price move it implies, and back. It is an <b>illustrative model</b>:
       every parameter is a judgment call shown under Assumptions, and the output is a way to size a story, not a forecast.</p>
@@ -144,6 +164,7 @@
       <tr><td class="l">us_metals.json</td><td class="l">scripts/us_metals.py</td><td class="l">nightly</td></tr>
       <tr><td class="l">curves.json</td><td class="l">scripts/curve_archive.py</td><td class="l">nightly, archived</td></tr>
       <tr><td class="l">market_data.json, options_data.json</td><td class="l">scripts/market_snapshot.py</td><td class="l">nightly</td></tr>
+      <tr><td class="l">commodity_factors.json</td><td class="l">scripts/commodity_factors.py</td><td class="l">nightly; betas change once a week</td></tr>
       <tr><td class="l">commodities.json</td><td class="l">scripts/build_commodities.py</td><td class="l">when a source publishes</td></tr>
       <tr><td class="l">signals_latest.json</td><td class="l">scripts/signals.py</td><td class="l">daily</td></tr></tbody></table>
       <p>Model code and this methodology are versioned together in git. The retired classic pages, including the earlier methodology, are kept in <code>retired/</code>.</p>`],

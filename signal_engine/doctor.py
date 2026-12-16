@@ -116,6 +116,13 @@ def published(root: Path, today: date) -> list[Check]:
                at_least("options underlyings", len(d["underlyings"]), 18)]
         return out + ([Check(WARN, "options without expiries", ", ".join(empty))] if empty else [])
 
+    def factors() -> list[Check]:
+        d = load(root / "commodity_factors.json")
+        out = [fresh("commodity factors", d["meta"]["as_of"], today, MARKET_LIMIT, weekdays=True),
+               at_least("commodity factors covered", len(d["commodities"]), 10)]
+        gone = d["meta"]["dropped"]
+        return out + ([Check(WARN, "commodity factors dropped", ", ".join(gone))] if gone else [])
+
     def curated() -> list[Check]:
         return [fresh(n, load(root / f"{n}.json")["meta"]["compiled"], today, limit, level=WARN)
                 for n, limit in (("flows_data", 90), ("commodities", 365))]
@@ -123,7 +130,7 @@ def published(root: Path, today: date) -> list[Check]:
     out: list[Check] = []
     for name, fn in (("dashboard", dashboard), ("signals", signals), ("oil_balance", oil),
                      ("market_data", lambda: check_market(load(root / "market_data.json"), today)),
-                     ("options", options), ("curated data", curated)):
+                     ("options", options), ("commodity factors", factors), ("curated data", curated)):
         out += _guard(name, fn)
     return out
 

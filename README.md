@@ -85,6 +85,7 @@ A 2008-style workstation: white panels, small type, tabs across the top, numbers
 | Options Desk | Listed chains with implied vol solved from mid, Black-Scholes fair value at a vol you choose, edge, greeks, smile, term structure, surface. Click a bid or ask to send a leg to the builder. |
 | Strategy Builder | Multi-leg P&L at expiry, today, and any day/vol scenario; breakevens, max gain/loss, probability of profit; convexity (delta/gamma profiles, a Taylor split of P&L by sigma move, the daily move needed to cover theta); spot x vol grid; greeks by leg. 18 presets including calendars. |
 | Oil Balance | The balance model as tables. |
+| Factor Decomposition, Factor Detail | Each commodity's return split into price and roll, and into dollar, equities, rates, other commodities, sector and specific; risk shares, betas, Sharpe and drawdown. Model: `signal_engine/macro/commodity_factors.py`. |
 | Data Workbench | Every dataset as a table: filter, `Where` expressions, formula columns (`production / reserves`, `Z("share")`, `MA("close", 20)`), group-by, charts, copy to spreadsheet, CSV. |
 
 Code: `terminal/wm.js` (shell, tables, charts), one file per widget family, `terminal/wm.css`. Layout engine is GridStack 10 from a CDN; country shapes are vendored in `terminal/world-50m.json`.
@@ -93,6 +94,7 @@ Data files and the scripts that rebuild them:
 
 ```bash
 .venv/bin/python scripts/market_snapshot.py     # market_data.json + options_data.json (Yahoo; nightly)
+.venv/bin/python scripts/commodity_factors.py   # commodity_factors.json (returns split into roll and factors; Yahoo; nightly)
 .venv/bin/python scripts/build_commodities.py   # commodities.json (USGS, EIA international, WNA + curated)
 .venv/bin/python scripts/build_infra.py         # infra_pipelines.geojson + infra_facilities.geojson (EIA, USGS + curated)
 ```

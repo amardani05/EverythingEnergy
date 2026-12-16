@@ -53,6 +53,8 @@ v1 is built (`api/ask.mjs`, widget `terminal/ask.js`, tab AskAtlas): Claude Opus
 
 *Done 2026-11-26:* themes (classic and modern, light and dark), retired classic pages kept in `retired/`, Methodology widget, PhysicalsTerminal name, resize from any side, no-outage default, import shares fixed (Comtrade months with no world weight), aluminum premium labelled, empty map modes greyed out, AskAtlas v1.
 
+*Done 2026-12-15:* Shock Map with storage and freight; commodity factor decomposition (return = price + roll = factors + specific, nightly).
+
 *Done earlier:* SHFE exchange stocks, US gas balance, US products balance, curve archive and Curves widget, `doctor` + CI, trial ledger, WRDS access test, CRSP/Compustat panel, composite rerun, Databento loader (offline only).
 
 **Eventual additions:** saved positions and P&L; event calendar; disruption overlay (Hormuz first); power and spark spreads; COT positioning; workbench joins and regressions; Global Energy Monitor infrastructure.

@@ -56,6 +56,10 @@ echo "[refresh_atlas] market + options snapshot for the terminal"
 $PY scripts/market_snapshot.py \
   || echo "[refresh_atlas] market snapshot failed (non-fatal for publish)"
 
+echo "[refresh_atlas] commodity factor decomposition"
+$PY scripts/commodity_factors.py \
+  || echo "[refresh_atlas] commodity factors failed (non-fatal for publish)"
+
 echo "[refresh_atlas] SHFE metal stocks"
 $PY scripts/shfe_stocks.py \
   || echo "[refresh_atlas] SHFE stocks failed (non-fatal for publish)"
@@ -65,7 +69,7 @@ $PY scripts/us_metals.py \
   || echo "[refresh_atlas] US metals incomplete (non-fatal for publish)"
 
 ARTIFACTS=(dashboard_data.json signals_latest.json)
-for f in oil_balance.json market_data.json options_data.json us_metals.json curves.json metals_stocks.json; do
+for f in oil_balance.json market_data.json options_data.json us_metals.json curves.json metals_stocks.json commodity_factors.json; do
   git ls-files --error-unmatch "$f" >/dev/null 2>&1 && ARTIFACTS+=("$f")
 done
 

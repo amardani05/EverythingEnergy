@@ -43,6 +43,7 @@ def write(root, through="2026-11-23"):
                         "gas": {"storage": {"summary": {"l48": {"date": "2026-11-13"}}}}},
         "market_data": series(0),
         "options_data": {"meta": {"as_of": "2026-11-23"}, "underlyings": [{"symbol": "U", "expiries": [1]}] * 20},
+        "commodity_factors": {"meta": {"as_of": "2026-11-23", "dropped": []}, "commodities": {str(i): {} for i in range(12)}},
         "flows_data": {"meta": {"compiled": "2026-11-10"}}, "commodities": {"meta": {"compiled": "2026-11-12"}},
     }
     for k, v in files.items():

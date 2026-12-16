@@ -237,3 +237,5 @@ a#brand:hover { text-decoration: none; }
 .ask-in { flex: none; display: flex; gap: 6px; padding: 6px 8px; background: var(--bar); border-top: 1px solid var(--line2); }
 .ask-in textarea { flex: 1; resize: none; font: 12px var(--ui); color: var(--ink); background: var(--field); border: 1px solid var(--btnline); border-radius: var(--r2); padding: 4px 6px; }
 .ask-in .ask-go { height: auto; padding: 0 14px; font-weight: bold; }
+/* factor decomposition: tinted cells */
+.fx-c { display: block; margin: -1px -4px; padding: 1px 4px; }

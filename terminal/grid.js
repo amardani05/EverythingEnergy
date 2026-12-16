@@ -6,7 +6,7 @@
   let catP = null;
   /* Catalog: name -> {rows, note}. Column keys are identifiers so they can be
      used directly in formulas. */
-  T.catalog = () => catP ||= Promise.all([T.model(), T.loadAll("market", "flows", "balance", "options", "atlas", "signals")]).then(([Mo, [M, FL, B, O, A, S]]) => {
+  T.catalog = () => catP ||= Promise.all([T.model(), T.loadAll("market", "flows", "balance", "options", "atlas", "signals", "factors")]).then(([Mo, [M, FL, B, O, A, S, FX]]) => {
     const cat = {};
     if (Mo && !Mo.empty) { const nm = Mo.name;
       cat["Production by country"] = { note: "commodities.json · USGS MCS, EIA, WNA", rows: Mo.list.flatMap((c) => c.producers.map((p) => ({ commodity: c.name, group: c.group, country: nm(p.iso3), iso3: p.iso3, year: c.year, production: p.production, unit: c.unit, share: p.share, rank: p.rank, prev: p.prev ?? null, yoy: p.yoy, reserves: p.reserves ?? null, reserves_share: p.reserves && c.world_reserves ? p.reserves / c.world_reserves : null }))) };
@@ -29,6 +29,7 @@
       cat["Oil balance: global monthly"] = { note: "oil_balance.json · EIA STEO, mb/d", rows: G.periods.map((p, i) => ({ month: p.slice(0, 4) + "-" + p.slice(4), status: G.status[i], supply: G.supply_total[i], demand: G.demand_total[i], implied_build: G.implied_build[i], oecd_build: G.oecd_build[i], unexplained: G.unexplained[i], oecd_stocks: G.oecd_stocks[i], brent: G.brent[i], wti: G.wti[i],
         ...Object.fromEntries(Object.keys(G.supply).map((k) => ["sup_" + k, G.supply[k][i]])), ...Object.fromEntries(Object.keys(G.demand).map((k) => ["dem_" + k, G.demand[k][i]])) })) };
       cat["Oil balance: US weekly"] = { note: "EIA WPSR, mb/d", rows: U.dates.map((d, i) => ({ week: d, production: U.production[i], imports: U.imports[i], exports: U.exports[i], refinery_inputs: U.refinery_inputs[i], modelled_build: U.modelled_build[i], adjustment: U.adjustment[i], build: U.build[i], build_norm: U.build_norm[i], stocks_comm: U.stocks_comm[i] })) }; }
+    if (FX) cat["Commodity factors"] = { note: "commodity_factors.json · fractions; ret = price + roll = the factor columns", rows: Object.entries(FX.commodities).flatMap(([k, c]) => Object.entries(c.windows).map(([w, v]) => ({ symbol: k, name: c.name, sector: FX.sectors[c.sector], window: w, ret: v.ret, price: v.price, roll: v.roll, dollar: v.usd, equities: v.eq, rates: v.rates, other_commodities: v.broad, peers: v.sector, specific: v.specific, r2: c.r2 }))) };
     if (A) cat["Equity baskets"] = { note: "dashboard_data.json", rows: A.nodes.map((n) => ({ basket: n.display_name, layer: n.layer, names: n.n_constituents, dominant_driver: n.dominant_driver, r2: n.r2, intra_corr: n.intra_corr ? n.intra_corr.mean : null, iv_gap_4w: n.ivr ? n.ivr.gap_4w : null, ...Object.fromEntries(Object.entries(n.basket_loadings || {}).map(([k, v]) => ["beta_" + k.toLowerCase(), v])) })) };
     if (S && S.top) cat["Equity signals"] = { note: "signals_latest.json", rows: S.top };
     return cat;
